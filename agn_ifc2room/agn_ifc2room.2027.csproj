@@ -1,0 +1,77 @@
+<Project>
+
+  <PropertyGroup>
+    <RevitYear>2027</RevitYear>
+    <CompanyName>AGN</CompanyName>
+
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+
+    <!-- einheitlicher Ausgabepfad pro Revit-Version -->
+    <BaseOutputPath>bin\$(RevitYear)</BaseOutputPath>
+
+    <!-- WPF/XAML -->
+    <UseWPF>true</UseWPF>
+
+    <!-- NuGet-DLLs (Xbim, Esent, ...) ins Ausgabeverzeichnis und damit ins Bundle kopieren -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+  </PropertyGroup>
+
+  <!-- zentrale Pfade/Targets -->
+  <Import Project=".csproj/AllProjects.paths" />
+  <Import Project=".csproj/AllProjects.base" />
+
+  <ItemGroup>
+    <!-- NuGet-Packages -->
+    <!-- Microsoft.CSharp, System.Buffers/Memory/Numerics.Vectors/Unsafe und System.Drawing.Common
+         sind in .NET 10 bzw. Microsoft.WindowsDesktop.App enthalten und entfallen hier. -->
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+
+    <PackageReference Include="ManagedEsent" Version="1.9.4" />
+    <PackageReference Include="Polybool.Net" Version="2.0.0" />
+
+    <!-- Revit 2027 bringt Microsoft.Extensions.* 10.0 mit; gleiche Version vermeidet Konflikte -->
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Primitives" Version="10.0.0" />
+
+    <!-- XBim -->
+    <PackageReference Include="Xbim.Common" Version="5.1.341" />
+    <PackageReference Include="Xbim.Ifc" Version="5.1.341" />
+    <PackageReference Include="Xbim.Ifc2x3" Version="5.1.341" />
+    <PackageReference Include="Xbim.Ifc4" Version="5.1.341" />
+    <PackageReference Include="Xbim.IO.Esent" Version="5.1.341" />
+    <PackageReference Include="Xbim.IO.MemoryModel" Version="5.1.341" />
+    <PackageReference Include="Xbim.Tessellator" Version="5.1.341" />
+    <PackageReference Include="Xbim.ModelGeometry.Scene" Version="5.1.437" />
+    <PackageReference Include="Xbim.Geometry.Engine.Interop" Version="5.1.437" />
+  </ItemGroup>
+
+  <!-- Dateien, die nicht automatisch erkannt werden -->
+  <ItemGroup>
+    <None Include="agn_ifc2room.addin" CopyToOutputDirectory="Never" />
+    <None Include="LICENSE" />
+    <None Include="README.md" />
+  </ItemGroup>
+
+  <!-- Nach dem Build ins Revit-Bundle kopieren -->
+  <Target Name="CopyToRevitBundle" AfterTargets="Build">
+    <PropertyGroup>
+      <BundleDir>$(AppData)\Autodesk\ApplicationPlugins\agn-apps_ifc2room.bundle\Contents\$(RevitYear)</BundleDir>
+    </PropertyGroup>
+    <Message Text="Kopiere Ausgabedateien nach '$(BundleDir)'" Importance="high" />
+    <ItemGroup>
+      <BuiltDlls Include="$(OutDir)*.dll" />
+    </ItemGroup>
+    <MakeDir Directories="$(BundleDir)" />
+    <Copy SourceFiles="@(BuiltDlls)" DestinationFolder="$(BundleDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="agn_ifc2room.addin" DestinationFolder="$(BundleDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

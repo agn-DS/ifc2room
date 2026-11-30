@@ -94,7 +94,8 @@
     <Reference Include="PolyBoolCS" Condition="'$(TargetFramework)'=='net481'">
       <HintPath>..\..\PolyBoolCS\PolyBoolCS\bin\Debug\net48\PolyBoolCS.dll</HintPath>
     </Reference>
-    <Reference Include="PolyBoolCS" Condition="'$(TargetFramework)'=='net8.0-windows'">
+    <!-- net10 (Revit 2027) nutzt den net8-Build von PolyBoolCS, laeuft unter .NET 10 -->
+    <Reference Include="PolyBoolCS" Condition="'$(TargetFramework)'=='net8.0-windows' Or '$(TargetFramework)'=='net10.0-windows'">
       <HintPath>..\..\PolyBoolCS\PolyBoolCS\bin\Debug\net8.0-windows\win-x64\PolyBoolCS.dll</HintPath>
     </Reference>
   </ItemGroup>
