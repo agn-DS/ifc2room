@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="Revit" Name="ifc2room" Description="ifc2room reads architectural rooms (IfcSpaces) from an Ifc file and transfers them to a desired ..." AppVersion="1.6" FriendlyVersion="1.6" ProductType="Application" HelpFile="./Contents/help.html" SupportedLocales="Enu" AppNameSpace="appstore.exchange.autodesk.com" OnlineDocumentation="http://www.agn.de" Author="agn-apps" ProductCode="{8543B083-B7C0-449B-8E7D-92E160988920}" UpgradeCode="{7E2D23B7-F8CA-4194-8D23-7D68754BD482}" Icon="./Contents/Resources/favicon.ico">
+  <CompanyDetails Name="agn Niederberghaus &amp; Partner GmbH" Url="http://www.agn.de" Email="software@agn.de" Phone=" " />
+  <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2021" SeriesMax="R2027" />
+  <Components Description="2021 parts">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2021" SeriesMax="R2021" />
+    <ComponentEntry AppName="ifc2room" Version="1.6" ModuleName="./Contents/2021/agn_ifc2room.addin" AppDescription="ifc2room" />
+  </Components>
+  <Components Description="2022 parts">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2022" SeriesMax="R2022" />
+    <ComponentEntry AppName="ifc2room" Version="1.6" ModuleName="./Contents/2022/agn_ifc2room.addin" AppDescription="ifc2room" />
+  </Components>
+  <Components Description="2023 parts">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2023" SeriesMax="R2023" />
+    <ComponentEntry AppName="ifc2room" Version="1.6" ModuleName="./Contents/2023/agn_ifc2room.addin" AppDescription="ifc2room" />
+  </Components>
+  <Components Description="2024 parts">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2024" SeriesMax="R2024" />
+    <ComponentEntry AppName="ifc2room" Version="1.6" ModuleName="./Contents/2024/agn_ifc2room.addin" AppDescription="ifc2room" />
+  </Components>
+  <Components Description="2025 parts">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2025" SeriesMax="R2025" />
+    <ComponentEntry AppName="ifc2room" Version="1.6" ModuleName="./Contents/2025/agn_ifc2room.addin" AppDescription="ifc2room" />
+  </Components>
+  <Components Description="2026 parts">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2026" SeriesMax="R2026" />
+    <ComponentEntry AppName="ifc2room" Version="1.6" ModuleName="./Contents/2026/agn_ifc2room.addin" AppDescription="ifc2room" />
+  </Components>
+  <Components Description="2027 parts">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2027" SeriesMax="R2027" />
+    <ComponentEntry AppName="ifc2room" Version="1.6" ModuleName="./Contents/2027/agn_ifc2room.addin" AppDescription="ifc2room" />
+  </Components>
+</ApplicationPackage>
