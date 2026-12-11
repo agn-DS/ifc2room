@@ -22,13 +22,22 @@ This is exactly what ifc2room provides on the basis of Ifc files.
 
 
 ## Installation
-Simply double-click the downloaded installer from agnBIM/ifc2room/installer to install the app/plugin.
-You may need to restart the Revit to activate the app.
+ifc2room is distributed as an Autodesk app bundle (Revit 2021 to 2027 in one package). There is no installer.
+
+1.) Close Revit. <br>
+2.) Download the folder `installer/agn-apps_ifc2room.bundle` from this repository
+(e.g. via "Code" > "Download ZIP" and extract it). <br>
+3.) Copy the complete folder `agn-apps_ifc2room.bundle` into one of these locations: <br>
+· for the current user only: `%APPDATA%\Autodesk\ApplicationPlugins\` <br>
+· for all users of the computer (administrator rights required): `C:\ProgramData\Autodesk\ApplicationPlugins\` <br>
+The result must look like `...\ApplicationPlugins\agn-apps_ifc2room.bundle\PackageContents.xml`.
+Do not nest the folder twice (`agn-apps_ifc2room.bundle\agn-apps_ifc2room.bundle`). <br>
+4.) Start Revit. Revit picks the matching version from the bundle automatically.
 When you start Revit for the first time, you will be prompted to load the tool once or permanently.
-Please confirm your selection.
-To uninstall this App, exit the Revit if you are currently running it, simply rerun the installer, and select
-the "Uninstall" button. OR, click Control Panel > Programs > Programs and Features (Windows
-7/8.1/10/11) and uninstall as you would any other application from your system.
+Please confirm your selection. <br>
+
+To update, close Revit and replace the folder with the new one.
+To uninstall, close Revit and delete the folder `agn-apps_ifc2room.bundle` from `ApplicationPlugins`.
 
 ## Usage Instructions
 1.) Open an empty Revit file (version 2021, 2022, 2023, 2024, 2025, 2026, 2027). <br>
@@ -54,7 +63,7 @@ for checking purposes.
 <img src="https://drive.google.com/thumbnail?id=1Xs3aP3BvUqV2PQ8xz7s5uGdH_oR0kNrd">
 
 ## License
-This sample is licensed under the terms of the [AGPL-3.0 License](https://opensource.org/licenses/GPL-3.0). Please see the [LICENSE](https://github.com/agnBIM/ifc2room/blob/main/LICENSE) file for full details. <br>
+This sample is licensed under the terms of the [AGPL-3.0 License](https://opensource.org/licenses/GPL-3.0). Please see the [LICENSE](https://github.com/agn-DS/ifc2room/blob/main/LICENSE) file for full details. <br>
 <br>
 Our app uses the Xbim-Library, so there outstanding work shouldn't be unrecognized:<br>
 Lockley, S., Benghi, C., Černý M., 2017. Xbim.Essentials: a library for interoperable building information applications. Journal of Open Source Software, 2(20), 473, https://doi.org/10.21105/joss.00473
