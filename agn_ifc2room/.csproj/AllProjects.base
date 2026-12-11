@@ -57,8 +57,9 @@
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
   </Target>
   
-  <!-- Revit API References -->
-  <ItemGroup>
+  <!-- Revit API References aus der lokalen Installation.
+       Projekte mit UseRevitApiPackages=true nutzen stattdessen die NuGet-Referenzpakete. -->
+  <ItemGroup Condition="'$(UseRevitApiPackages)' != 'true'">
     <Reference Include="AdWindows">
       <HintPath>C:\Program Files\Autodesk\Revit $(RevitYear)\AdWindows.dll</HintPath>
       <Private>False</Private>
@@ -91,6 +92,15 @@
       <HintPath>C:\Program Files\Autodesk\Revit $(RevitYear)\AddIns\DynamoForRevit\Revit\DynamoRevitDS.dll</HintPath>
       <Private>False</Private>
     </Reference>
+  </ItemGroup>
+
+  <!-- Revit API als NuGet-Referenzpakete, unabhaengig vom lokal installierten Revit-Update -->
+  <ItemGroup Condition="'$(UseRevitApiPackages)' == 'true'">
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitApiPackageVersion)" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitApiPackageVersion)" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="PolyBoolCS" Condition="'$(TargetFramework)'=='net481'">
       <HintPath>..\..\PolyBoolCS\PolyBoolCS\bin\Debug\net48\PolyBoolCS.dll</HintPath>
     </Reference>

@@ -13,6 +13,10 @@
     <!-- WPF/XAML -->
     <UseWPF>true</UseWPF>
 
+    <!-- Revit API aus NuGet statt aus der lokalen Installation (Revit 2026.5 lokal setzt .NET 10 voraus) -->
+    <UseRevitApiPackages>true</UseRevitApiPackages>
+    <RevitApiPackageVersion>2026.0.4</RevitApiPackageVersion>
+
   </PropertyGroup>
 
   <!-- zentrale Pfade/Targets -->
